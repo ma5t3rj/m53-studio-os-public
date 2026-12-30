@@ -1,0 +1,56 @@
+# === SECRETS, CREDENTIALS & OAUTH TOKENS (NEVER COMMIT) ===
+.env
+.env.*
+!.env.example
+oauth_credentials/
+token_*.json
+*token*.json
+client_secret*.json
+*client_secret*.json
+*service_account*.json
+*.pem
+*.key
+*.p12
+
+# === RAW VIDEO, AUDIO & IMAGE MEDIA (NEVER COMMIT) ===
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.flac
+*.aac
+*.m4a
+*.heic
+*.HEIC
+*.png
+*.PNG
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.webp
+
+# === MODEL WEIGHTS, LOGS & LOCAL RUNTIME STATE ===
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.jsonl
+*.log
+_scan_checkpoint.json
+
+# === PYTHON & OS ARTIFACTS ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini

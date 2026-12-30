@@ -1,0 +1,17 @@
+# M53 Studios — Hard-Won Production Lessons (`memory/lessons.md`)
+
+Every bug below happened in real live production. They are locked here permanently so no script or agent ever repeats them.
+
+1. **Never Trust Single-Frame Layout Assumptions:** Always detect whether the target timestamp is Full-Screen Cam (`y=95..1050` portrait crop, zero top-bar sliver) vs. Browser PiP (`detect_pip_box` emerald border) at the *exact* thumbnail timestamp (scenes often switch mid-take).
+2. **Drawn Vector Checkmarks Only:** Never print Unicode `✓` in monospace Windows fonts like Consolas (`consolab.ttf` renders `□`). Always draw a crisp vector checkmark with `ImageDraw.line(..., width=3, joint="curve")`.
+3. **True Alpha Blending Only:** Never draw translucent lines directly onto RGB/RGBA frames with `ImageDraw` (Pillow overwrites alpha instead of blending, creating opaque black boxes). Pre-render gradients onto a transparent `RGBA` overlay and merge with `Image.alpha_composite`.
+4. **Always Inspect Pixels Before Tagging `@handles`:** Never guess social handles from voice transcription — verify exact handle spelling directly from the video frame or browser header screenshot before rendering overlays or writing copy.
+5. **Whisper Domain Corrections:** Automatically fix common speech-to-text domain misses in post-processing (e.g., `optimist -> Optimus`, `cybercams -> Cybercabs`, `the sd -> FSD`, `solar founder -> solo founder`, `AOA underscore series -> @AoA_Series`).
+6. **Zero Mid-Take Bleed:** Always scan transcripts for studio voice-bot bleed or pre-take slates and splice them out cleanly before mixing broadcast SFX.
+7. **Terminology Lock:** Always call dynamic subtitles **"word-highlighted captions"** or **"dynamic captions"** (NEVER `"karaoke captions"`).
+8. **Curated Hero Portrait Thumbnail Lock:** NEVER grab random mid-speech / open-mouth video freeze frames for thumbnails. Rotate from a curated, visually QA-verified Hero Portrait Pack (`hero_portraits/hero_01..hero_04`) so every `16:9` and `9:16` cover looks sharp, confident, and editorial-grade.
+9. **Frame-0 Native X Thumbnail Prepend:** Standard X uploads do NOT accept separate thumbnail files — X uses **Frame 0 (`0.00s`)** of the MP4 as the static preview card. Always prepend **4 frames (`0.13s` @ 30fps)** of the full-resolution Hero Cover onto Frame 0 of every social MP4 so feeds display a branded cover before playback begins.
+10. **Main Camera + Browser PiP Beats Tiny Corner Webcams:** Framing the host full-screen as the primary camera with the browser as a clean PiP outperforms tiny corner webcams on retention and visual polish.
+11. **Zero Head-Cropping on Vertical-to-Widescreen (`16:9`) Cuts:** NEVER center-crop (`ImageOps.fit`) `9:16` vertical videos or photos into `16:9` — it slices off heads. Always use a **Full-Height Uncropped Editorial Split** (blurred ambient backdrop + full-height upright footage on right + crisp editorial titles on left) and verify on the `16:9` QA sheet.
+12. **Trailer / Recap Voiceover Discipline:** For 60-second recap trailers summarizing dozens of reviews, synthesize a clean studio voiceover (zero live filler speech) over fast `2×–3×` browser-flipping and movement B-roll highlighting real builders and concrete value extracted.
+13. **TTS Homograph Lock (`"live"` vs. `"liv"`):** Multilingual TTS models can mispronounce `"live on Twitch"` as `"liv"`. Always use an explicit Pronunciation Dictionary (`/laɪv/` IPA) or unambiguous phrasing (`"livestreaming on Twitch"` / `"broadcasting live"`) before rendering cloned narration.
